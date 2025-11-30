@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Firebase Form</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7f7f7;
+        display: flex;
+        height: 100vh;
+        justify-content: center;
+        align-items: center;
+      }
+      .form-container {
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        width: 300px;
+      }
+      input {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+      button {
+        width: 100%;
+        padding: 10px;
+        background: #4caf50;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #45a049;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="form-container">
+      <h2>Student Form</h2>
+      <input type="text" id="name" placeholder="Enter Name" />
+      <input type="email" id="email" placeholder="Enter Email" />
+      <button onclick="saveData()">Submit</button>
+    </div>
+
+    <!-- Realtime Database CDN -->
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js";
+      import {
+        getDatabase,
+        ref,
+        push,
+        set,
+      } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-database.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyDaHzezI9EoogDcTsBWRf-eEhVoipzzmUs",
+        authDomain: "form-f31a3.firebaseapp.com",
+        projectId: "form-f31a3",
+        databaseURL:
+          "https://form-app-a5442-default-rtdb.asia-southeast1.firebasedatabase.app/",
+        storageBucket: "form-f31a3.appspot.com",
+        messagingSenderId: "678593121663",
+        appId: "1:678593121663:web:8e8ffa2f5d407931fc5e4a",
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const db = getDatabase(app);
+
+      // Save data
+      window.saveData = function () {
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+
+        if (name && email) {
+          const studentRef = push(ref(db, "students"));
+          set(studentRef, {
+            name: name,
+            email: email,
+            timestamp: new Date().toISOString(),
+          });
+
+          alert("Data saved to Realtime Database!");
+          document.getElementById("name").value = "";
+          document.getElementById("email").value = "";
+        } else {
+          alert("Please fill both fields!");
+        }
+      };
+    </script>
+  </body>
+</html>
